@@ -55,5 +55,8 @@ jobs:
           uv run download-samm-cli
           uv build
 
-      - name: Run tests against all supported versions of Python and run code style checks
-        run: uv run tox run-parallel
+      - name: Run tests against all supported versions of Python
+        run: uv run tox -e py311,py312,py313,py314,py315 --fail-fast
+
+      - name: Run code style checks
+        run: uv run tox -e pep8
