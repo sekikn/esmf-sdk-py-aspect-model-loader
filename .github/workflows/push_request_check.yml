@@ -26,7 +26,13 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-15-intel]
+        include:
+          - os: ubuntu-latest
+            tox-envs: py311,py313,py315
+          - os: windows-latest
+            tox-envs: py312
+          - os: macos-15-intel
+            tox-envs: py314
 
     defaults:
       run:
@@ -55,8 +61,8 @@ jobs:
           uv run download-samm-cli
           uv build
 
-      - name: Run tests
-        run: uv run tox -e "py${PYTHON_VERSION//./}"
+      - name: Run tests against all supported versions of Python
+        run: uv run tox -e ${{ matrix.tox-envs }} --fail-fast
 
       - name: Run code style checks
         run: uv run tox -e pep8

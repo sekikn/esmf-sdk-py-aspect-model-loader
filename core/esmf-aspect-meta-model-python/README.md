@@ -197,7 +197,7 @@ All scripts run like a uv command. uv is available from the folder where
 `tox` is used for the tests automation purpose. There are two environments with different purposes
 and tests can be run via `tox`:
 - pep8: static code checks (PEP8 style) with MyPy and Black
-- py311, py312, py313 and py314: unit and integration tests
+- py311, py312, py313, py314 and py315: unit and integration tests
 
 ### tox-uv plugin
 

@@ -51,20 +51,14 @@ def samm_cli():
 
 def _get_temp_file_name(temp_output_dir: str, name: str, suffix: str):
     """Generate a temporary file name in the output directory."""
-    return os.path.join(temp_output_dir, f"{name}_{uuid.uuid4}{suffix}")
+    return os.path.join(temp_output_dir, f"{name}_{uuid.uuid4()}{suffix}")
 
 
 class TestSammCliIntegration:
     """Integration tests for SAMM CLI transformations."""
 
-    def __init__(self):
-        pass
-
     class TestPrettyPrint:
         """Test pretty-printing functionality."""
-
-        def __init__(self):
-            pass
 
         def test_file_output(self, samm_cli, file_path, temp_output_dir):
             """Test pretty-printing to a file."""
@@ -293,9 +287,6 @@ class TestSammCliIntegration:
 class TestSammCliLanguageSupport:
     """Test language-specific outputs."""
 
-    def __init__(self):
-        pass
-
     @pytest.mark.parametrize("language", ("en", "de"))
     def test_to_html_languages(self, samm_cli, file_path, temp_output_dir, language):
         """Test generating HTML in different languages."""
@@ -317,9 +308,6 @@ class TestSammCliLanguageSupport:
 
 class TestSammCliErrorHandling:
     """Test error handling in SAMM CLI."""
-
-    def __init__(self):
-        pass
 
     def test_invalid_model_validation(self, capfd, samm_cli, temp_output_dir):
         """Test validation of an invalid model."""
